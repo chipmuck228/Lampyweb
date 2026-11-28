@@ -147,6 +147,6 @@ export const enHomepage: HomepageContent = {
       "The scope of Lampy 1.0.0, family content rules, account controls and keeping your records.",
     contactTitle: "Contact Lampy",
     contactBody:
-      "For support, content reports, appeals and privacy requests: dev@yunpura.com.",
+      "For support, content reports, appeals and privacy requests: support@5sparks.ai.",
   },
 };

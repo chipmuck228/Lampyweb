@@ -133,6 +133,6 @@ export const zhCNHomepage: HomepageContent = {
       "Lampy 1.0.0 的使用范围、家庭内容规则、账号操作与记录保管说明。",
     contactTitle: "联系 Lampy",
     contactBody:
-      "功能帮助、家庭内容举报、申诉与隐私请求：dev@yunpura.com。",
+      "功能帮助、家庭内容举报、申诉与隐私请求：support@5sparks.ai。",
   },
 };

@@ -9,7 +9,7 @@ describe("release legal pages", () => {
       it(`${locale} ${kind} is structured, public and contactable without a form`, () => {
         const document = getLegalDocument(locale, kind);
         const html = renderToStaticMarkup(<LegalPage document={document} />);
-        expect(html).toContain('href="mailto:dev@yunpura.com"');
+        expect(html).toContain('href="mailto:support@5sparks.ai"');
         expect(html).toContain("<h2>");
         expect(html).not.toMatch(/placeholder|占位页面|联系方式尚未公布/i);
         expect(html).not.toContain("<form");

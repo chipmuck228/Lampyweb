@@ -67,7 +67,7 @@ npm start
 | `NEXT_PUBLIC_IOS_APP_URL` | iOS 下载地址 | `https://example.com/lampy/ios` |
 | `NEXT_PUBLIC_ANDROID_APP_URL` | Android 下载地址 | `https://example.com/lampy/android` |
 | `NEXT_PUBLIC_DOWNLOADS_LIVE` | 是否显示正式下载文案 | `false` |
-| `NEXT_PUBLIC_SITE_URL` | canonical / sitemap 站点地址 | `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | canonical / sitemap 站点地址 | `https://lampy.5sparks.ai` |
 
 变量缺失时使用明确占位 URL。`NEXT_PUBLIC_DOWNLOADS_LIVE=false` 时不渲染商店外链，只显示“iOS / 即将开放”和“Android / 正在准备”，不会出现“立即下载”。
 
