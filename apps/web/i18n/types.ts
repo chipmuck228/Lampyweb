@@ -1,4 +1,4 @@
-export type MomentMotionCopy = { screenTitle: string; footer: string; illustration: string; pause: string; resume: string };
+export type MomentMotionCopy = { screenTitle: string; footer: string; pause: string; resume: string };
 
 export type SupportedLocale = "en" | "zh-CN";
 

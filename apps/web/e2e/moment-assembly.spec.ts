@@ -11,6 +11,9 @@ for (const locale of ["en", "zh-cn"]) {
     const button=first.getByRole("button");await button.click();
     await expect(first).toHaveAttribute("data-running","false");
     await expect(button).toHaveAttribute("aria-pressed","true");
+    await expect(button).toHaveText("");
+    await expect(button.locator("svg")).toHaveCount(1);
+    await expect(first).not.toContainText(/界面示意|Interface illustration/);
     await button.click();await expect(first).toHaveAttribute("data-running","true");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await expect(first.locator("audio")).toHaveCount(0);
@@ -27,7 +30,7 @@ for (const locale of ["en", "zh-cn"]) {
 }
 
 test("all scenes shrink a full-width photograph into the phone without viewport overflow", async ({page}) => {
-  for (const width of [320, 768, 1440]) {
+  for (const width of [320, 390, 768, 1024, 1180, 1366, 1440, 1920, 2560]) {
     await page.setViewportSize({width,height:1000});
     await page.goto("/en");
     const scenes=page.locator("[data-moment-assembly]");
@@ -53,4 +56,23 @@ test("all scenes shrink a full-width photograph into the phone without viewport 
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+});
+
+test.describe("photograph-first server paint", () => {
+  test.use({javaScriptEnabled:false});
+  test("never flashes the phone frame before hydration", async ({page}) => {
+    for (const locale of ["en","zh-cn"]) {
+      await page.goto(`/${locale}`);
+      const first=page.locator("[data-moment-assembly]").first();
+      await expect(first).toHaveAttribute("data-motion","poster");
+      const state=await first.evaluate(el=>{
+        const frame=el.querySelector('[class*="device"]')!;
+        const image=el.querySelector("img")!;
+        return {frameOpacity:getComputedStyle(frame).opacity,imageWidth:image.getBoundingClientRect().width,containerWidth:el.getBoundingClientRect().width};
+      });
+      expect(state.frameOpacity).toBe("0");
+      expect(state.imageWidth).toBeGreaterThanOrEqual(state.containerWidth*.98);
+      await expect(first.getByRole("button")).toHaveCount(0);
+    }
+  });
 });

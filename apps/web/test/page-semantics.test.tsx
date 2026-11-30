@@ -65,7 +65,6 @@ describe("homepage semantics", () => {
         },
       ]),
     );
-    expect(container.querySelector("#capture svg")).toBeNull();
   });
 
   it("renders a single h1 and the required sections for Chinese", () => {
