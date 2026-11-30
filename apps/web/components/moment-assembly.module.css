@@ -1,5 +1,5 @@
 .assembly { width: 100%; max-width: 38rem; margin-inline: auto; min-width: 0; }
-.stage { --phone-width: min(88%, 23rem); position: relative; height: clamp(40rem, 60vw, 46rem); isolation: isolate; }
+.stage { --photo-top: 43%; --phone-width: min(88%, 23rem); position: relative; height: clamp(40rem, 60vw, 46rem); isolation: isolate; }
 .device { position: absolute; inset: 0 auto 0 50%; width: var(--phone-width); transform: translateX(-50%); border: .65rem solid #242521; border-radius: 3.4rem; background: var(--paper); box-shadow: 0 1.5rem 2rem -1.7rem #35352e80, inset 0 0 0 2px #78786e; }
 .island { position: absolute; top: 1rem; left: 50%; width: 30%; height: 1.15rem; border-radius: 1rem; background: #242521; transform: translateX(-50%); }
 .homeIndicator { position: absolute; bottom: .75rem; left: 35%; right: 35%; height: 3px; border-radius: 2px; background: var(--ink); }
@@ -12,7 +12,7 @@
 .writing { top: 23%; }
 .writing p { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.65rem); line-height: 1.45; text-wrap: pretty; }
 .writing h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; margin: 0 0 .5rem; }
-.photo { top: 43%; }
+.photo { top: var(--photo-top); }
 .photo img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; display: block; }
 .sound { top: 73%; border-top: 1px solid var(--line); padding-top: 1rem; }
 .sound p { margin: .7rem 0 0; color: var(--sage-ink); font-size: .85rem; line-height: 1.5; }
@@ -32,12 +32,12 @@
 .assembly[data-motion="enabled"] .sound { animation: sound 16s ease-in-out infinite; }
 .assembly[data-motion="enabled"] :is(.device, .chrome, .footer) { animation: frame 16s ease-in-out infinite; }
 .assembly[data-running="false"] :is(.writing, .photo, .sound, .device, .chrome, .footer) { animation-play-state: paused; }
-@keyframes writing { 0%, 12%, 100% { transform: translate(-50%, -1.5rem) scale(1.08); opacity: 1; } 40%, 78% { transform: translate(-50%, 0) scale(1); opacity: 1; } }
-@keyframes photo { 0%, 6%, 100% { transform: translate(-50%, 0) scale(1.08); opacity: 0; } 20% { transform: translate(-50%, 0) scale(1.08); opacity: 1; } 45%, 78% { transform: translate(-50%, 0) scale(1); opacity: 1; } 95% { opacity: 0; } }
-@keyframes sound { 0%, 14%, 100% { transform: translate(-50%, 1.5rem) scale(1.04); opacity: 0; } 28% { transform: translate(-50%, 1.5rem) scale(1.04); opacity: 1; } 48%, 78% { transform: translate(-50%, 0) scale(1); opacity: 1; } 95% { opacity: 0; } }
-@keyframes frame { 0%, 25%, 100% { opacity: 0; } 48%, 78% { opacity: 1; } 95% { opacity: 0; } }
+@keyframes writing { 0%, 28%, 100% { transform: translate(-50%, -3rem); opacity: 0; } 58%, 78% { transform: translate(-50%, 0); opacity: 1; } 90% { transform: translate(-50%, 0); opacity: 0; } }
+@keyframes photo { 0%, 18%, 100% { width: 100%; top: 18%; transform: translateX(-50%); opacity: 1; } 58%, 78% { width: calc(var(--phone-width) - 3.5rem); top: var(--photo-top); transform: translateX(-50%); opacity: 1; } 90% { width: calc(var(--phone-width) - 3.5rem); top: var(--photo-top); transform: translateX(-50%); opacity: 0; } 92% { width: 100%; top: 18%; transform: translateX(-50%); opacity: 0; } }
+@keyframes sound { 0%, 38%, 100% { transform: translate(-50%, 2rem); opacity: 0; } 62%, 78% { transform: translate(-50%, 0); opacity: 1; } 90% { transform: translate(-50%, 0); opacity: 0; } }
+@keyframes frame { 0%, 30%, 100% { opacity: 0; } 58%, 78% { opacity: 1; } 90% { opacity: 0; } }
 @media (max-width: 380px) { .stage { --phone-width: 100%; height: 42rem; } .writing p { font-size: 1.2rem; } .assembly[data-spacious="true"] .writing p { font-size: .85rem; } }
 @media (prefers-reduced-motion: reduce) { .assembly[data-motion="enabled"] :is(.writing, .photo, .sound, .device, .chrome, .footer) { animation: none; opacity: 1; } }
-.assembly[data-spacious="true"] .photo { top: 40%; }
+
 .assembly[data-spacious="true"] .sound { top: 70%; }
-.assembly[data-spacious="true"] .stage { height: 48rem; }
+.assembly[data-spacious="true"] .stage { --photo-top: 40%; height: 48rem; }
