@@ -1,6 +1,7 @@
 import type { HomepageContent } from "@/i18n/types";
 
 export const enHomepage: HomepageContent = {
+  momentMotion: { screenTitle: "Recent", footer: "Words · photographs · sound", illustration: "Interface illustration · sound shown visually", pause: "Pause animation", resume: "Resume animation" },
   metadata: {
     title: "Lampy | A quiet place for the life you don’t post",
     description:

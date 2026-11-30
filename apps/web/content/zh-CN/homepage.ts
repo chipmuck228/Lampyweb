@@ -1,6 +1,7 @@
 import type { HomepageContent } from "@/i18n/types";
 
 export const zhCNHomepage: HomepageContent = {
+  momentMotion: { screenTitle: "最近", footer: "文字 · 照片 · 声音", illustration: "界面示意 · 声音为视觉展示", pause: "暂停动画", resume: "继续动画" },
   metadata: {
     title: "Lampy｜这里，留下自己的生活",
     description:

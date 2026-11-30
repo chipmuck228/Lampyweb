@@ -1,16 +1,17 @@
 import type { DownloadLinks } from "@/lib/download-links";
-import type { HomepageContent } from "@/i18n/types";
+import type { HomepageContent, MomentMotionCopy } from "@/i18n/types";
 import { DownloadActions } from "@/components/download-actions";
 import { LifeFragments } from "@/components/life-fragments";
 import styles from "./hero.module.css";
 
 type HeroProps = {
+  motion: MomentMotionCopy;
   content: HomepageContent["hero"];
   fragments: HomepageContent["lifeFragments"];
   downloads: DownloadLinks;
 };
 
-export function Hero({ content, fragments, downloads }: HeroProps) {
+export function Hero({ content, fragments, downloads, motion }: HeroProps) {
   return (
     <section className={`${styles.hero} hero-enter`} aria-labelledby="hero-title">
       <div className="page-shell">
@@ -27,7 +28,7 @@ export function Hero({ content, fragments, downloads }: HeroProps) {
             </p>
             <DownloadActions downloads={downloads} />
           </div>
-          <LifeFragments content={fragments} />
+          <LifeFragments content={fragments} motion={motion} />
         </div>
       </div>
     </section>
