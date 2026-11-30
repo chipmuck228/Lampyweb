@@ -193,7 +193,7 @@ test.describe("Lampy homepage locales", () => {
     await page.goto("/zh-cn");
 
     await expect(page.locator('a[href*="example.com"]')).toHaveCount(0);
-    await expect(page.locator('a[data-platform="ios"]').first()).toHaveAttribute("href", "https://open.yunpura.com/zh-cn/install");
+    await expect(page.locator('a[data-platform="ios"]').first()).toHaveAttribute("href", "https://lampy.5sparks.ai/zh-cn/install");
     await expect(page.locator('a[data-platform="android"]')).toHaveCount(0);
     await expect(page.getByText("打开 Lampy · iOS").first()).toBeVisible();
     await expect(page.getByText("正在准备").first()).toBeVisible();

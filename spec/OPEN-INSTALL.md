@@ -1,10 +1,12 @@
 # 官网 → 打开 Lampy → TestFlight 安装页
 
+当前官网域名为 `lampy.5sparks.ai`。生产部署需包含官网 PR5；App 端对应 PR154 `8f6fba0`。下方“本轮检查”保留首次安装页上线的历史结果。
+
 ## 链接契约
 
-- 分享介绍页：https://yunpura.com（现有 App 分享入口不变）
-- 中文打开链接：https://open.yunpura.com/zh-cn/install
-- 英文打开链接：https://open.yunpura.com/en/install
+- 分享介绍页：https://lampy.5sparks.ai（配套 App PR154 使用同一地址）
+- 中文打开链接：https://lampy.5sparks.ai/zh-cn/install
+- 英文打开链接：https://lampy.5sparks.ai/en/install
 - TestFlight：https://testflight.apple.com/join/S5jEsS9c
 
 官网 iOS CTA 使用同窗口、普通 HTTPS 链接直接指向上述打开域名；不通过 JS 超时猜测是否安装，不使用 scheme+定时跳转，不自动发起安装。iOS 系统成功关联且安装了支持此域名的新版本时，可进入 App“最近”；未安装、旧版本或浏览器不支持唤起时，同一 URL 显示静态中英文 TestFlight 安装页。安装页保留显式下载按钮、Safari/桌面打开说明和返回介绍页链接。不能仅凭下载页被打开就断言 App 未安装。
@@ -13,18 +15,18 @@
 
 ## 两端上线前提
 
-1. 合并/部署官网 PR 到现有站点，保持 NEXT_PUBLIC_SITE_URL=https://yunpura.com。
-2. 在现有 Vercel 项目绑定 open.yunpura.com，按 Vercel 提供的 DNS 值配置并启用 HTTPS。该域名必须提供同一份静态站点，不能设为重定向到 yunpura.com。主域名保留介绍页，不给首页配置 App 路径匹配。
-3. 核对 open.yunpura.com/.well-known/apple-app-site-association 直接返回 HTTP 200 和 application/json，无登录、保护页或 301/302。vercel.json 已设置此文件响应头；非 Vercel 部署需在实际静态服务器设置等效头。
-4. 配套 App PR 增加 applinks:open.yunpura.com 和公共安装路径处理；需要重新 prebuild、签名和原生构建/安装。Build 10 及已有旧 App 不会因网页变化自动获得关联。
+1. 合并/部署官网 PR 到现有站点，保持 NEXT_PUBLIC_SITE_URL=https://lampy.5sparks.ai。
+2. 在现有 Vercel 项目绑定 lampy.5sparks.ai，按 Vercel 提供的 DNS 值配置并启用 HTTPS。该域名必须提供同一份静态站点，AASA 端点不能设为重定向。首页保留介绍页，不给首页配置 App 路径匹配。
+3. 核对 lampy.5sparks.ai/.well-known/apple-app-site-association 直接返回 HTTP 200 和 application/json，无登录、保护页或 301/302。vercel.json 已设置此文件响应头；非 Vercel 部署需在实际静态服务器设置等效头。
+4. 配套 App PR 增加 applinks:lampy.5sparks.ai 和公共安装路径处理；需要重新 prebuild、签名和原生构建/安装。Build 10 及已有旧 App 不会因网页变化自动获得关联。
 5. 核对签名后的 application-identifier 是否为 B283NY984J.app.lampy.ios；AASA 使用这个现有项目值。如果真实 App Identifier Prefix 不同，必须部署匹配签名的 AASA，不能仅凭 Team ID 推断已验证。
-6. 先完成 DNS/AASA 部署再安装新的真机开发包或 TestFlight 包，给 Apple CDN 获取关联配置的时间。家庭付费 PDF、统一购买等继续关闭，不需要修改云主机数据库或支付密钥。
+6. 先完成 DNS/AASA 部署再安装新的真机开发包或 TestFlight 包，给 Apple CDN 获取关联配置的时间。本次域名变更保留现有家庭 API、个人／家庭统一 EPUB 付费与预览配置，PDF 仍关闭；不需要修改云主机数据库或支付密钥。
 
 只读检查示例：
 
 ```bash
-curl --fail --show-error -D - https://open.yunpura.com/.well-known/apple-app-site-association
-curl --fail --show-error -I https://open.yunpura.com/en/install
+curl --fail --show-error -D - https://lampy.5sparks.ai/.well-known/apple-app-site-association
+curl --fail --show-error -I https://lampy.5sparks.ai/en/install
 ```
 
 不要加 -L 掩盖 AASA 重定向。Apple 管理的 CDN 缓存及用户选择都可能影响唤起，需要真机验证，静态测试不等于已关联。
@@ -39,7 +41,7 @@ curl --fail --show-error -I https://open.yunpura.com/en/install
 - 中英文、320px、关闭 JS 的下载页仍可阅读并点击 TestFlight。家庭受邀账号与 TestFlight 安装资格分离。
 - TestFlight 链接当前曾提示“不接受新测试员”，启用外测名额/构建后还需用未加入测试的账号验证；网站不能绕过 Apple 招募限制。
 
-## 当前验收边界
+## 历史验收边界（首次安装页上线）
 
 代码准备与自动检查不代表 DNS 已绑定、AASA 已被 Apple CDN 验证、App 已重新签名或新 TestFlight 已上传。这里不自动合并、公开部署或开放家庭付费导出。实际部署状态和真机结果待单独记录。
 

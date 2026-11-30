@@ -5,7 +5,7 @@ for(const locale of ["en","zh-cn"]){
   await page.goto(`/${locale}/install`);
   await expect(page.locator("main h1")).toBeVisible();
   await expect(page.locator('main a[href="https://testflight.apple.com/join/S5jEsS9c"]')).toBeVisible();
-  await expect(page.locator(`main a[href="https://open.yunpura.com/${locale}/install"]`)).toBeVisible();
+  await expect(page.locator(`main a[href="https://lampy.5sparks.ai/${locale}/install"]`)).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  });
 }

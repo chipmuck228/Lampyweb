@@ -154,7 +154,7 @@ describe("homepage semantics", () => {
     }));
 
     expect(container.innerHTML).not.toContain("example.com");
-    expect(container.querySelector('a[data-platform="ios"]')?.getAttribute("href")).toBe("https://open.yunpura.com/zh-cn/install");
+    expect(container.querySelector('a[data-platform="ios"]')?.getAttribute("href")).toBe("https://lampy.5sparks.ai/zh-cn/install");
     expect(container.querySelector('a[data-platform="android"]')).toBeNull();
     expect(container.textContent).toMatch(/iOS/);
     expect(container.textContent).toMatch(/打开 Lampy/);

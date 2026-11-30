@@ -15,8 +15,8 @@ export function InstallPage({ locale }: { locale: SupportedLocale }) {
       <li>{zh ? "打开 Lampy，开始留下自己的生活。" : "Open Lampy and leave a little of your day."}</li>
     </ol>
     <p className="prose">{zh ? "已经安装？" : "Already installed?"} <a href={lampyOpenUrl(locale)}>{zh ? "打开 Lampy" : "Open Lampy"}</a></p>
-    <p className={styles.note}>{zh ? "若没有打开 App，请在 Safari 中打开官网 yunpura.com，再点击“打开 Lampy”。部分 IM 内置浏览器不支持直接打开 App；你也可以从手机桌面打开。" : "If the app does not open, open yunpura.com in Safari and tap Open Lampy. Some in-app browsers do not support opening apps; you can also launch Lampy from your Home Screen."}</p>
+    <p className={styles.note}>{zh ? "若链接留在网页中，请从主屏幕打开 Lampy。Safari 的同站点链接和部分 App 内置浏览器可能继续显示网页，这不代表尚未安装。" : "If the link stays in your browser, open Lampy from your Home Screen. Safari same-site links and some in-app browsers may stay on the web; this does not mean Lampy is not installed."}</p>
     <p className={styles.note}>{zh ? "测试名额和可安装状态以 Apple 页面为准。若提示暂不接受新测试员，请稍后再试。家庭功能仍需受邀测试账号，安装 App 不等于获得家庭账号。" : "Availability and places are managed by Apple. If the beta is not accepting testers, please try later. Family features still require an invited test account; installing the app does not create one."}</p>
-    <a href={`https://yunpura.com/${zh ? "zh-cn" : "en"}`}>{zh ? "回到 Lampy 介绍" : "About Lampy"}</a>
+    <a href={`https://lampy.5sparks.ai/${zh ? "zh-cn" : "en"}`}>{zh ? "回到 Lampy 介绍" : "About Lampy"}</a>
   </main>;
 }

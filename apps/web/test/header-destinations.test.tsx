@@ -15,7 +15,7 @@ describe("header links return from legal pages to the localized homepage",()=>{
     const {container,getByRole}=render(<SiteHeader locale={locale} content={content.navigation} downloads={getDownloadLinksFromProcessEnv(content.downloads)}/>);
     const staticHtml=renderToStaticMarkup(<SiteHeader locale={locale} content={content.navigation} downloads={getDownloadLinksFromProcessEnv(content.downloads)}/>);
     const noScript=staticHtml.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? "";
-    const source=new URL(`https://www.yunpura.com${localePath(locale)}/${page}`);
+    const source=new URL(`https://lampy.5sparks.ai${localePath(locale)}/${page}`);
     for(const item of content.navigation.items){
      const expected=`${localePath(locale)}${item.href}`;
      const desktop=container.querySelector(`nav a[href="${expected}"]`);

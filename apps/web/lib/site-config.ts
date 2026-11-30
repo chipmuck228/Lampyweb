@@ -13,7 +13,7 @@ export const SITE_POSITIONING =
 export const FOOTER_DISCLAIMER =
   "本网站介绍产品方向，具体功能以正式版本为准。";
 
-export const DEFAULT_SITE_URL = "http://localhost:3000";
+export const DEFAULT_SITE_URL = "https://lampy.5sparks.ai";
 export const DEFAULT_IOS_APP_URL = "https://example.com/lampy/ios";
 export const DEFAULT_ANDROID_APP_URL = "https://example.com/lampy/android";
 

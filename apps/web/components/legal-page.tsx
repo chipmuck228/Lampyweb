@@ -10,7 +10,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         <p className="prose">{document.summary}</p>
         <p className={styles.contact}>
           {document.emailLabel}<br />
-          <a href="mailto:dev@yunpura.com">dev@yunpura.com</a>
+          <a href="mailto:support@5sparks.ai">support@5sparks.ai</a>
         </p>
         {document.sections.map((section) => (
           <section key={section.title} className={styles.section}>
