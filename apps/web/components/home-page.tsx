@@ -23,11 +23,12 @@ export function HomePage({ content, downloads }: HomePageProps) {
         content={content.hero}
         fragments={content.lifeFragments}
         downloads={downloads}
+        motion={content.momentMotion}
       />
       <ManifestoSection content={content.manifesto} />
-      <CaptureWays content={content.capture} />
+      <CaptureWays content={content.capture} motion={content.momentMotion} />
       <TimeAccumulation content={content.time} />
-      <FamilyBoundary content={content.family} />
+      <FamilyBoundary content={content.family} motion={content.momentMotion} />
       <VoiceSection content={content.voice} />
       <ProductPrinciples content={content.principles} />
       <DownloadSection content={content.downloads} downloads={downloads} />

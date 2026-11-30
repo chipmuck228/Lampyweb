@@ -1,8 +1,11 @@
+export type MomentMotionCopy = { screenTitle: string; footer: string; pause: string; resume: string };
+
 export type SupportedLocale = "en" | "zh-CN";
 
 export type LocalePath = "en" | "zh-cn";
 
 export type HomepageContent = {
+  momentMotion: MomentMotionCopy;
   metadata: {
     title: string;
     description: string;

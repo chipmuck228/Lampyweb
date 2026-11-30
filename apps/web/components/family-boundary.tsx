@@ -1,12 +1,15 @@
+import Image from "next/image";
+import { MomentAssembly } from "./moment-assembly";
 import { SECTION_IDS } from "@/lib/site-config";
-import type { HomepageContent } from "@/i18n/types";
+import type { HomepageContent, MomentMotionCopy } from "@/i18n/types";
 import styles from "./family-boundary.module.css";
 
 type FamilyBoundaryProps = {
+  motion: MomentMotionCopy;
   content: HomepageContent["family"];
 };
 
-export function FamilyBoundary({ content }: FamilyBoundaryProps) {
+export function FamilyBoundary({ content, motion }: FamilyBoundaryProps) {
   return (
     <section
       id={SECTION_IDS.family}
@@ -20,15 +23,10 @@ export function FamilyBoundary({ content }: FamilyBoundaryProps) {
           {content.title}
         </h2>
         <p className={`${styles.body} prose`}>{content.body}</p>
-        <img
-          className={styles.scene}
-          src="/scenes/family-table.jpg"
-          alt={content.sceneAlt}
-          width={1024}
-          height={686}
-          decoding="async"
-          loading="lazy"
-        />
+        <MomentAssembly copy={motion}
+          writing={<p>{content.from}</p>}
+          photo={<Image src="/scenes/family-table.jpg" alt={content.sceneAlt} width={1024} height={686} sizes="(max-width: 767px) 75vw, 320px"/>}
+          sound={<p>{content.to}</p>}/>
         <div
           className={styles.relation}
           role="group"

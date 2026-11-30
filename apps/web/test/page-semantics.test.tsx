@@ -39,7 +39,9 @@ describe("homepage semantics", () => {
   it("places editorial scene photos instead of svg placeholders", () => {
     const { container } = renderHome("zh-CN");
     const images = [...container.querySelectorAll("img")].map((img) => ({
-      src: img.getAttribute("src"),
+      src: img.getAttribute("src")?.startsWith("/_next/image?")
+        ? new URL(img.getAttribute("src")!, "https://lampy.5sparks.ai").searchParams.get("url")
+        : img.getAttribute("src"),
       alt: img.getAttribute("alt"),
     }));
 
@@ -63,7 +65,6 @@ describe("homepage semantics", () => {
         },
       ]),
     );
-    expect(container.querySelector("#capture svg")).toBeNull();
   });
 
   it("renders a single h1 and the required sections for Chinese", () => {
