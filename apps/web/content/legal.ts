@@ -89,6 +89,49 @@ const en: Record<LegalKind, LegalDocument> = {
   },
 };
 
+const mainlandPrivacy: LegalDocument = {
+  ...zh.privacy,
+  summary: "了解 Lampy 中国大陆服务如何处理本机记录、账号和家庭分享，以及如何行使你的个人信息权利。",
+  updated: "适用于 Lampy 中国大陆服务",
+  sections: zh.privacy.sections.flatMap(section => {
+    if (section.title === "Apple 登录、昵称与家庭关系") {
+      return [{
+        title: "登录、昵称与家庭关系",
+        paragraphs: [
+          "开通家庭功能后，我们处理登录所需的 Apple 账号标识，或你用于邮箱验证码登录的邮箱地址，以及 Lampy 账号标识、会话和昵称。家庭名称、成员、邀请及屏蔽关系用于家庭访问和管理。",
+          "登录会使用账号所属的家庭服务区。旅行或更换网络不会自动搬迁家庭记录。"
+        ],
+      }];
+    }
+    if (section.title === "运维副本、服务提供商与保留边界") {
+      return [{
+        title: "中国大陆家庭服务与运维副本",
+        paragraphs: [
+          "lampy.cn 和中国大陆家庭服务使用腾讯云中国大陆服务器。大陆家庭账号、分享内容及媒体保存在该服务区。美区家庭服务独立运行。",
+          "申请删除账号后，在线数据与历史运维副本按各自流程处理。Apple 提供系统登录与分发，邮件服务处理验证码或你主动寄送的支持邮件。请只提供办理请求所需的信息。"
+        ],
+      }];
+    }
+    return [section];
+  }),
+};
+
+const mainlandContact: LegalDocument = {
+  ...zh.contact,
+  summary: "中国大陆版使用帮助、家庭举报申诉和个人信息请求：support@5sparks.ai。",
+  updated: "适用于 Lampy 中国大陆服务",
+  sections: [
+    { title: "使用帮助", paragraphs: ["请注明使用的是中国大陆家庭服务，附上 App 版本、手机型号及问题出现的步骤。截图请遮住家庭名称、账号和私人记录。"] },
+    { title: "家庭举报与申诉", paragraphs: ["优先在家庭记录的「⋯」菜单里举报。申诉时可通过邮件提供举报回执和简要说明。"] },
+    { title: "访问、更正或删除个人信息", paragraphs: ["可在 App 的账号页面发起删除，也可以通过邮箱提出访问、更正、删除等请求。为核实身份，我们只会索取处理所需的信息。请勿发送密码、验证码、会话令牌或完整家庭记录。"] },
+  ],
+};
+
 export function getLegalDocument(locale: SupportedLocale, kind: LegalKind): LegalDocument {
+  const mainlandSite = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") === "https://lampy.cn";
+  if (mainlandSite && locale === "zh-CN") {
+    if (kind === "privacy") return mainlandPrivacy;
+    if (kind === "contact") return mainlandContact;
+  }
   return (locale === "zh-CN" ? zh : en)[kind];
 }
