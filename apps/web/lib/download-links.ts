@@ -112,6 +112,21 @@ export function getDownloadLinksFromProcessEnv(
   locale: SupportedLocale = "zh-CN",
 ): DownloadLinks {
   const links = localizeDownloadLinks(getStoreTargetsFromProcessEnv(env), copy);
+  if (env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") === "https://lampy.cn") {
+    const href = env.NEXT_PUBLIC_IOS_APP_URL?.trim();
+    const live = links.isLive && href?.startsWith("https://apps.apple.com/cn/app/") === true;
+    return {
+      ...links,
+      isLive: live,
+      ios: {
+        ...links.ios,
+        href: live ? href ?? null : null,
+        label: live ? copy.iosLive : copy.iosPending,
+        statusLabel: live ? null : copy.iosPendingNote,
+        isLive: live,
+      },
+    };
+  }
   return {
     ...links,
     isLive: true,
