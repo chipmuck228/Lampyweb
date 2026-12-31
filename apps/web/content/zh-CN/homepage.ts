@@ -1,5 +1,7 @@
 import type { HomepageContent } from "@/i18n/types";
 
+const isMainlandSite = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") === "https://lampy.cn";
+
 export const zhCNHomepage: HomepageContent = {
   momentMotion: { screenTitle: "最近", footer: "文字 · 照片 · 声音", pause: "暂停动画", resume: "继续动画" },
   metadata: {
@@ -77,7 +79,9 @@ export const zhCNHomepage: HomepageContent = {
   },
   family: {
     title: "有些生活，只想交给重要的人。",
-    body: "不用发在朋友圈让所有人看到，只把那句温暖的碎碎念或晚饭后的笑声，留给最在意你的人。",
+    body: isMainlandSite
+      ? "个人记录留在本机。想让家人看到时，先邀请他们加入家庭，再分享你选中的文字、照片或录音。中国大陆家庭服务由中国大陆服务器提供。"
+      : "不用发在朋友圈让所有人看到，只把那句温暖的碎碎念或晚饭后的笑声，留给最在意你的人。",
     sceneAlt: "晚饭后，两个人坐在桌边说话。",
     fromLead: "过去留下的一段生活",
     from: "晚饭后 · 留下一段声音",
@@ -85,7 +89,7 @@ export const zhCNHomepage: HomepageContent = {
     to: "以后某天 · 和家人重新听见",
     relationAria:
       "一段生活先被留下，以后可以在家庭里重新听见。这不是发送或送达状态。",
-    status: "私密家庭空间正在准备中",
+    status: isMainlandSite ? "通过邀请与家人分享" : "私密家庭空间正在准备中",
   },
   voice: {
     title: "留下今天，以后还能听见。",
@@ -106,8 +110,8 @@ export const zhCNHomepage: HomepageContent = {
   downloads: {
     iosOpen: "打开 Lampy · iOS",
     title: "想起什么的时候，再回来就好。",
-    body: "Lampy 正在准备 iOS 和 Android 版本。",
-    bodyLive: "iOS 测试版通过 TestFlight 安装，Android 版本仍在准备中。",
+    body: isMainlandSite ? "中国大陆 App Store 版本正在准备中。" : "Lampy 正在准备 iOS 和 Android 版本。",
+    bodyLive: isMainlandSite ? "在中国大陆 App Store 免费下载 Lampy。" : "iOS 测试版通过 TestFlight 安装，Android 版本仍在准备中。",
     iosLive: "在 App Store 下载",
     androidLive: "下载 Android 应用",
     iosPending: "iOS",
